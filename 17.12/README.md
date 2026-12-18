@@ -72,17 +72,17 @@ COMMIT;
 ```sql
 BEGIN;
 
--- Убираем DEFAULT (если он есть)
+-- Убираем DEFAULT
 ALTER TABLE items
     ALTER COLUMN status DROP DEFAULT;
 
--- Снимаем NOT NULL только если он действительно установлен
+-- Снимаем NOT NULL 
 DO $$
 BEGIN
     IF EXISTS (
         SELECT 1
         FROM information_schema.columns
-        WHERE table_schema = 'public'          -- укажите свою схему при необходимости
+        WHERE table_schema = 'public'          
           AND table_name   = 'items'
           AND column_name  = 'status'
           AND is_nullable  = 'NO'
@@ -107,7 +107,7 @@ SELECT
     is_nullable,
     column_default
 FROM information_schema.columns
-WHERE table_schema = 'public'          -- укажите свою схему при необходимости
+WHERE table_schema = 'public'         
   AND table_name   = 'items'
   AND column_name  = 'status';
 ```
